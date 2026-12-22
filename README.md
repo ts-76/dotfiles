@@ -1,22 +1,21 @@
 # dotfiles
 
-macOS、Linux、WSL2 向けの CLI・開発環境設定です。chezmoi で設定ファイルを配置し、Devbox と Vite Plus でツールを管理します。Graphify は Devbox の `uv` で導入します。
+chezmoi で開発環境の設定を配布します。macOS・Linux・WSL2 は Devbox と Vite Plus、[Windows ネイティブ](docs/WINDOWS.md) は mise と PowerShell 7 を使います。
 
 ## リポジトリの構成
 
 ```text
 .
 ├── .chezmoiroot     # chezmoiの配布元をhome/に指定
-├── home/            # ホームへ配置する設定と導入スクリプト
+├── home/            # macOS・Linux・WSL2 の設定、共通のツール定義
+├── windows/         # Windows 専用の chezmoi 配布元
 ├── docs/            # 運用手順
 └── tools/           # 検証とリポジトリ用ツール
 ```
 
-chezmoi形式の`dot_`などの名前は`home/`内にまとめています。
-ホームへ配置されるファイル名と場所は変わりません。
-`chezmoi source-path`は`home/`、`chezmoi git`はリポジトリ全体を扱います。
+既定の配布元は `home/` です。Windows ネイティブではリポジトリのルートから `chezmoi --source ./windows diff` で差分を確認します。以降のセットアップと移行手順は macOS・Linux・WSL2 向けです。
 
-## セットアップ
+## セットアップ（macOS・Linux・WSL2）
 
 Git、chezmoi、Nix、Devbox、Zsh を先にインストールしてください。
 
@@ -62,7 +61,7 @@ GitHub から導入するスキルは APM で管理します。chezmoi が APM �
 
 ## カテゴリ別のツール管理
 
-CLI の追加・更新は `tools.yaml` の用途別カテゴリで行います。Devbox のパッケージ名や外部 flake 参照は `devbox`、リポジトリ内の Nix flake は `devboxLocal`、Vite Plus で導入する npm パッケージは `vitePlus` に記入します。 [カテゴリ別の定義](home/.chezmoidata/tools.yaml)
+CLI の追加・更新は [tools.yaml](home/.chezmoidata/tools.yaml) の用途別カテゴリで行います。Devbox のパッケージ名や外部 flake 参照は `devbox`、リポジトリ内の Nix flake は `devboxLocal`、Vite Plus で導入する npm パッケージは `vitePlus`、[Windows のツール](docs/WINDOWS.md) は `mise` に記入します。下表は macOS・Linux・WSL2 の一覧です。
 
 | カテゴリ | 主なツール | 専用の導入手順・設定 |
 | --- | --- | --- |

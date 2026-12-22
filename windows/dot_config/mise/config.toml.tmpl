@@ -1,0 +1,12 @@
+{{- $data := include "../home/.chezmoidata/tools.yaml" | fromYaml -}}
+{{- $tools := dict -}}
+{{- range $data.toolCategories -}}
+  {{- range $name, $spec := index . "mise" -}}
+    {{- if hasKey $tools $name -}}
+      {{- fail (printf "Duplicate mise tool: %s" $name) -}}
+    {{- end -}}
+    {{- $_ := set $tools $name $spec -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $tools -}}{{ fail "No Windows mise tools defined" }}{{- end -}}
+{{ dict "tools" $tools | toToml -}}

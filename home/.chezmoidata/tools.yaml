@@ -1,6 +1,19 @@
 # カテゴリごとに、導入元別のパッケージとバージョンを定義する。
 toolCategories:
   ai:
+    mise:
+      claude:
+        version: "2.1.296"
+        bin: claude
+        url: "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{{ version }}/windows-x64/claude"
+        version_list_url: "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/latest"
+        platforms:
+          windows-x64:
+            bin: claude.exe
+            url: "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/{{ version }}/win32-x64/claude.exe"
+      codex: "0.162.1"
+      copilot: "1.0.95"
+      "npm:mastracode": "0.50.2"
     devboxLocal:
       apm: [aarch64-darwin]
     vitePlus:
@@ -15,6 +28,8 @@ toolCategories:
         node: "24.22.3"
 
   browser:
+    mise:
+      "npm:agent-browser": "0.26.0"
     devbox:
       "github:yusukebe/ax#default": ""
     vitePlus:
@@ -23,6 +38,9 @@ toolCategories:
         node: "24.22.3"
 
   cloud:
+    mise:
+      cloudflared: "2026.10.0"
+      "npm:cf": "1.0.0-rc.2"
     devboxLocal:
       gcloud: [aarch64-darwin]
       stripe: [aarch64-darwin]
@@ -35,12 +53,22 @@ toolCategories:
         node: "24.22.3"
 
   data:
+    mise:
+      jq: "1.8.2"
     devbox:
       jq: latest
       yq: latest
       xq: latest
 
   development:
+    mise:
+      node: "26.11.1"
+      pnpm: "12.11.2"
+      bun: "1.4.3"
+      deno: "2.9.7"
+      python: "3.15.0"
+      uv: "0.13.0"
+      java: "oracle-graalvm-25.0.2"
     devbox:
       uv: latest
       "github:ryoppippi/nix-vite-plus#vp": ""
@@ -56,6 +84,13 @@ toolCategories:
         node: "24.22.3"
 
   editor-and-files:
+    mise:
+      ripgrep: "15.2.0"
+      "npm:@biomejs/biome": "2.3.7"
+      "npm:@ast-grep/cli": "0.40.5"
+      fd: "10.5.2"
+      fzf: "0.76.0"
+      bat: "0.27.0"
     devbox:
       helix: latest
       superfile: latest
@@ -69,6 +104,10 @@ toolCategories:
       mo: [aarch64-darwin]
 
   git:
+    mise:
+      gh: "2.102.0"
+      ghq: "1.11.2"
+      prek: "0.6.2"
     devbox:
       gh: latest
       glab: latest
@@ -81,6 +120,8 @@ toolCategories:
       _1password-cli: latest
 
   shell-and-terminal:
+    mise:
+      zoxide: "0.11.0"
     devbox:
       direnv: "2.37.1"
       zoxide: latest
